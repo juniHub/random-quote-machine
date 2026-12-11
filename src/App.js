@@ -56,7 +56,7 @@ class App extends React.Component
    
     const { quotes, index } = this.state;
     const quote = quotes[index];
-    const tweetURL = `https://twitter.com/intent/tweet?text=${quote.quote} - ${quote.author}`;
+    const tweetURL = `https://twitter.com/intent/tweet?text=${encodeURIComponent(`${quote.quote} - ${quote.author}`)}`;
 
     const facebookURL =
       "https://www.facebook.com/sharer/sharer.php?u=https://aspire-to-inspire.netlify.app/";
@@ -70,7 +70,7 @@ class App extends React.Component
         <h1 className="font-bold capitalize text-gray-500 dark:text-gray-400 text-center text-lg pt-4">Aspire to Inspire</h1>
       </header>
 
-         <main class="flex-grow">
+         <main className="flex-grow">
         
         <div className="container text-gray-500 dark:text-gray-400 flex flex-col items-center justify-center gap-4 p-4 md:p-8" id="quote-box">
           {quote && (
